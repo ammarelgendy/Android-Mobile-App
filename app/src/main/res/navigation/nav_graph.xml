@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Login -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.campushub.UserInterface.auth.LoginFragment"
+        android:label="Login">
+
+        <action
+            android:id="@+id/action_loginFragment_to_semesterListFragment"
+            app:destination="@id/semesterListFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Semester List -->
+    <fragment
+        android:id="@+id/semesterListFragment"
+        android:name="com.example.campushub.UserInterface.semester.SemesterListFragment"
+        android:label="Semester List">
+
+        <action
+            android:id="@+id/action_semesterListFragment_to_courseListFragment"
+            app:destination="@id/courseListFragment">
+            <argument
+                android:name="semesterId"
+                app:argType="integer" />
+        </action>
+    </fragment>
+
+    <!-- Course List -->
+    <fragment
+        android:id="@+id/courseListFragment"
+        android:name="com.example.campushub.UserInterface.course.CourseListFragment"
+        android:label="Course List">
+
+        <argument
+            android:name="semesterId"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_courseListFragment_to_lectureListFragment"
+            app:destination="@id/lectureListFragment">
+            <argument
+                android:name="courseId"
+                app:argType="integer" />
+        </action>
+    </fragment>
+
+    <!-- Lecture List -->
+    <fragment
+        android:id="@+id/lectureListFragment"
+        android:name="com.example.campushub.UserInterface.lecture.LectureListFragment"
+        android:label="Lecture List">
+
+        <argument
+            android:name="courseId"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_lectureListFragment_to_materialListFragment"
+            app:destination="@id/materialListFragment">
+            <argument
+                android:name="lectureId"
+                app:argType="integer" />
+        </action>
+    </fragment>
+
+    <!-- Material List -->
+    <fragment
+        android:id="@+id/materialListFragment"
+        android:name="com.example.campushub.UserInterface.material.MaterialListFragment"
+        android:label="Material List">
+
+        <argument
+            android:name="lectureId"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>
